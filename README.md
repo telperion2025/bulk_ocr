@@ -11,7 +11,7 @@ over large archives (e.g. a magazine archive on an external drive).
 - poppler (`pdftotext`, `pdftoppm`, `pdfinfo`)
 - tesseract
 
-macOS: `brew install poppler tesseract`
+macOS: `brew install poppler tesseract` or `sudo port install poppler tesseract`
 Debian/Ubuntu: `sudo apt install poppler-utils tesseract-ocr`
 
 ## Usage
@@ -49,3 +49,7 @@ python3 bulk_ocr.py /path/to/pdfs --dry-run
 Existing non-empty `.txt` transcripts are skipped, so an interrupted
 run resumes where it left off. One unreadable PDF logs an error but
 never stops the batch.
+
+## License
+
+[MIT](LICENSE) - Copyright (c) 2026 Andrew Christison
