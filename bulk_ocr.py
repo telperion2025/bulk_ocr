@@ -32,6 +32,7 @@ from __future__ import annotations
 import argparse
 import concurrent.futures
 import shutil
+import os
 import subprocess
 import sys
 import tempfile
@@ -212,6 +213,12 @@ def main() -> None:
     ap.add_argument("--dry-run", action="store_true",
                     help="List what would be done; don't write anything")
     args = ap.parse_args()
+
+    # Expand a literal "~" that the shell left unexpanded (e.g. quoted "~/x").
+    for name in ("root", "out_dir"):
+        val = getattr(args, name)
+        if val is not None:
+            setattr(args, name, Path(os.path.expanduser(str(val))))
 
     check_tools()
 
