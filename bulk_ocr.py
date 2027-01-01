@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Andrew Christison. MIT licence, see LICENSE.
 """
 bulk_ocr.py — bulk OCR of scanned PDFs.
 
